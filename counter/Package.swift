@@ -13,7 +13,8 @@ var targets: [Target] = [
   .target(
     name: "CounterCore",
     dependencies: [
-      .product(name: "SwiftTUIRuntime", package: "swift-tui")
+      .product(name: "SwiftTUIRuntime", package: "swift-tui"),
+      .product(name: "SwiftTUIEffects", package: "swift-tui-effects"),
     ]
   ),
   // Terminal host: the batteries-included `SwiftTUI.App` runner (terminal +
@@ -94,7 +95,9 @@ let package = Package(
   platforms: platforms,
   products: products,
   dependencies: [
-    .package(url: "https://github.com/SwiftTUI/swift-tui.git", .upToNextMajor(from: "0.21.0")),
+    .package(url: "https://github.com/SwiftTUI/swift-tui.git", .upToNextMajor(from: "0.26.0")),
+    .package(
+      url: "https://github.com/SwiftTUI/swift-tui-effects.git", .upToNextMajor(from: "0.1.0")),
     .package(
       url: "https://github.com/SwiftTUI/swift-tui-swiftui.git", .upToNextMajor(from: "0.21.0")),
   ],
