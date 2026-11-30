@@ -167,3 +167,44 @@ test("embedded WebHost wheels chain to the outer page only without inner headroo
     server.stop(true);
   }
 });
+
+for (const origin of ["background", "Increment"] as const) {
+  test(`a touch pan on the marketing counter ${origin} scrolls the parent page`, async () => {
+    const server = await serveBuiltWebExample({ includeScrollChainHarness: true });
+    const browser = await chromium.launch();
+    try {
+      const context = await browser.newContext({
+        viewport: { width: 390, height: 760 }, isMobile: true, hasTouch: true,
+      });
+      const page = await context.newPage();
+      await page.goto(new URL("/__scroll-chain-harness", server.url).href);
+      const counter = page.frameLocator("iframe");
+      await expect(counter.locator('.terminal-shell[data-state="ready"]')).toBeVisible();
+      const button = await counter.getByRole("button", { name: "Increment" }).boundingBox();
+      const canvas = await counter.locator("canvas.webhost-scene__surface").boundingBox();
+      if (!button || !canvas) throw new Error("counter button or canvas has no bounds");
+      // The companion exposes the painted button's bounds. Touch the canvas
+      // at that coordinate so the real Swift pointer route handles the tap.
+      const buttonX = button.x + button.width / 2;
+      const y = button.y + button.height / 2;
+      await page.touchscreen.tap(buttonX, y);
+      const count = counter.getByText("1", { exact: true }).first();
+      await expect(count).toBeAttached();
+
+      const x = origin === "Increment" ? buttonX : canvas.x + 20;
+      const touch = await context.newCDPSession(page);
+      await touch.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y }] });
+      for (const travel of [12, 36, 65, 100]) {
+        await touch.send("Input.dispatchTouchEvent", {
+          type: "touchMove", touchPoints: [{ x, y: y - travel }],
+        });
+      }
+      await touch.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+      await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+      await expect(count).toBeAttached();
+    } finally {
+      await browser.close();
+      server.stop(true);
+    }
+  });
+}

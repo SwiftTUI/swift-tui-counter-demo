@@ -160,7 +160,6 @@ a:focus-visible {
 
 #root[data-renderer="canvas"] .webhost-scene__terminal,
 #root[data-renderer="canvas"] .webhost-scene__terminal canvas {
-  touch-action: none;
   -webkit-user-select: none;
   user-select: none;
 }

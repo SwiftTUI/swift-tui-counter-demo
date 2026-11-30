@@ -173,7 +173,7 @@ function scrollChainHarnessHtml(url) {
     <style>
       html, body { margin: 0; min-height: 100%; }
       main { min-height: 2400px; padding-top: 80px; }
-      iframe { display: block; width: 720px; height: 480px; margin: 0 auto; border: 0; }
+      iframe { display: block; width: min(100%, 720px); height: 480px; margin: 0 auto; border: 0; }
     </style>
   </head>
   <body>
