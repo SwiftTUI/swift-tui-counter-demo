@@ -18,3 +18,13 @@ test("counter journeys recognize multidigit painted values through twenty", () =
   expect(counterValueFromRows(["  ╺┓ ╺┓  ", "   ┃  ┃  ", "  ╺┻╸╺┻╸ "])).toBe(11);
   expect(counterValueFromRows(["  ┏━┓┏━┓ ", "  ┏━┛┃┃┃ ", "  ┗━╸╺┻╸ "])).toBeUndefined();
 });
+
+test("the ripple counter's checkerboard and border surround the painted figure", () => {
+  expect(counterValueFromRows([
+    "░▒┏━━━━━━━━━┓▒░",
+    "▒░┃   ┏━┓   ┃░▒",
+    "░▒┃   ┏━┛   ┃▒░",
+    "▒░┃   ┗━╸   ┃░▒",
+    "░▒┗━━━━━━━━━┛▒░",
+  ])).toBe(2);
+});

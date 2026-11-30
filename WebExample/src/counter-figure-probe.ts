@@ -18,8 +18,12 @@ export function counterValueFromRows(rows: string[]): number | undefined {
     ["┏━┓", "┣━┓", "┗━┛"], ["┏━┓", "  ┃", "  ╹"],
     ["┏━┓", "┣━┫", "┗━┛"], ["┏━┓", "┗━┫", "┗━┛"],
   ];
-  for (let row = 0; row + 2 < rows.length; row += 1) {
-    const lines = rows.slice(row, row + 3);
+  // The ripple counter paints a checkerboard outside its heavy panel border.
+  // Keep the panel interior at its original width so digit alignment survives.
+  const contentRows = rows.map((row) =>
+    row.match(/^[░▒]*┃( +.* +)┃[░▒]*$/u)?.[1] ?? row);
+  for (let row = 0; row + 2 < contentRows.length; row += 1) {
+    const lines = contentRows.slice(row, row + 3);
     const firstColumns = lines.map((line) => line.search(/\S/));
     if (firstColumns.some((column) => column < 0)) continue;
     const start = Math.min(...firstColumns);
