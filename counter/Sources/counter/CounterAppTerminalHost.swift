@@ -6,9 +6,9 @@ import CounterCore
 import SwiftTUI
 
 // `@main` must sit on a type in the executable target, so this host declares
-// its own `App` around the shared `CounterView`. The declaration conforms to
-// `SwiftTUI.App`, which names a runner; keeping it here is what lets
-// `CounterCore` stay host-neutral and export the view alone.
+// its own `App` around the shared `CounterView`. `SwiftTUI` supplies the entry
+// point. Keeping the declaration here is what lets `CounterCore` stay
+// host-neutral and export the view alone.
 @main
 struct CounterAppTerminalHost: App {
   var body: some Scene {

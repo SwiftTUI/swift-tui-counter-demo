@@ -17,7 +17,7 @@ var targets: [Target] = [
       .product(name: "SwiftTUIEffects", package: "swift-tui-effects"),
     ]
   ),
-  // Terminal host: the batteries-included `SwiftTUI.App` runner (terminal +
+  // Terminal host: the batteries-included `SwiftTUI` runner (terminal +
   // WebHost). Sockets and Dispatch are available on native platforms, so this
   // host imports the umbrella directly. It can no longer reach `SwiftTUI`
   // transitively through the core, so the dependency is declared here.
