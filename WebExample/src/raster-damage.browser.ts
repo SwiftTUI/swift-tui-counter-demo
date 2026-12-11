@@ -27,7 +27,7 @@ test("Counter activation emits raster damage for the changed frame", async () =>
   await page.addInitScript(() => {
     const originalParse = JSON.parse;
     const samples: DamageSample[] = [];
-    let rows: WebHostSurfaceCell[][] = [];
+    let rows: HostWireCell[][] = [];
     Object.defineProperty(window, "__swiftTUIDamageSamples", {
       configurable: true,
       value: samples,
@@ -41,8 +41,8 @@ test("Counter activation emits raster damage for the changed frame", async () =>
       const frame = value as {
         width?: unknown;
         height?: unknown;
-        rows?: WebHostSurfaceCell[][];
-        deltaRows?: [number, WebHostSurfaceCell[]][];
+        rows?: HostWireCell[][];
+        deltaRows?: [number, HostWireCell[]][];
         encoding?: unknown;
         damage?: { textRows?: unknown[] };
       };
@@ -73,7 +73,7 @@ test("Counter activation emits raster damage for the changed frame", async () =>
       return value;
     };
 
-    function rowText(row: WebHostSurfaceCell[]): string {
+    function rowText(row: HostWireCell[]): string {
       let output = "";
       let cursor = 0;
       for (const [column, cellText, span] of row ?? []) {
@@ -122,7 +122,7 @@ test("Counter activation emits raster damage for the changed frame", async () =>
   }
 });
 
-type WebHostSurfaceCell = [
+type HostWireCell = [
   column: number,
   text: string,
   span: number,

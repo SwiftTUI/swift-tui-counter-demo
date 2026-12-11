@@ -43,7 +43,7 @@ test("WebExample renders WASI surface frames into a nonblank canvas", async () =
   await installCounterFigureProbe(page);
   await page.addInitScript(() => {
     const originalParse = JSON.parse;
-    let rows: WebHostSurfaceCell[][] = [];
+    let rows: HostWireCell[][] = [];
     JSON.parse = function patchedJSONParse(
       text: string,
       reviver?: Parameters<typeof JSON.parse>[1],
@@ -52,8 +52,8 @@ test("WebExample renders WASI surface frames into a nonblank canvas", async () =
       const frame = value as {
         width?: unknown;
         height?: unknown;
-        rows?: WebHostSurfaceCell[][];
-        deltaRows?: [number, WebHostSurfaceCell[]][];
+        rows?: HostWireCell[][];
+        deltaRows?: [number, HostWireCell[]][];
         encoding?: unknown;
       };
       if (
@@ -74,7 +74,7 @@ test("WebExample renders WASI surface frames into a nonblank canvas", async () =
       return value;
     };
 
-    function rowText(row: WebHostSurfaceCell[]): string {
+    function rowText(row: HostWireCell[]): string {
       let output = "";
       let cursor = 0;
       for (const [column, cellText, span] of row ?? []) {
@@ -316,7 +316,7 @@ test("WebExample renders WASI surface frames into a nonblank canvas", async () =
   }
 });
 
-type WebHostSurfaceCell = [
+type HostWireCell = [
   column: number,
   text: string,
   span: number,

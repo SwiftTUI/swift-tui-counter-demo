@@ -43,7 +43,7 @@ declare global {
   }
 }
 
-type WebHostSurfaceCell = [
+type HostWireCell = [
   column: number,
   text: string,
   span: number,
@@ -110,7 +110,7 @@ async function openCounter(browser: Browser, baseURL: string): Promise<CounterPa
       pointerUps: 0,
       keyDowns: 0,
     };
-    let rows: WebHostSurfaceCell[][] = [];
+    let rows: HostWireCell[][] = [];
     Object.defineProperty(window, "__d1Probe", { configurable: true, value: probe });
     document.addEventListener("pointerdown", () => { probe.pointerDowns += 1; }, { capture: true });
     document.addEventListener("pointerup", () => { probe.pointerUps += 1; }, { capture: true });
@@ -146,8 +146,8 @@ async function openCounter(browser: Browser, baseURL: string): Promise<CounterPa
       const frame = value as {
         width?: unknown;
         height?: unknown;
-        rows?: WebHostSurfaceCell[][];
-        deltaRows?: [number, WebHostSurfaceCell[]][];
+        rows?: HostWireCell[][];
+        deltaRows?: [number, HostWireCell[]][];
         encoding?: unknown;
       };
       if (
@@ -167,7 +167,7 @@ async function openCounter(browser: Browser, baseURL: string): Promise<CounterPa
       return value;
     };
 
-    function rowText(row: WebHostSurfaceCell[]): string {
+    function rowText(row: HostWireCell[]): string {
       let output = "";
       let cursor = 0;
       for (const [column, cellText, span] of row ?? []) {

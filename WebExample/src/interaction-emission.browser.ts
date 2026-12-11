@@ -54,7 +54,7 @@ async function expectCounterSequence(
   await page.addInitScript(() => {
     const originalParse = JSON.parse;
     const probe = { frameCount: 0, count: undefined as number | undefined };
-    let rows: WebHostSurfaceCell[][] = [];
+    let rows: HostWireCell[][] = [];
     Object.defineProperty(window, "__swiftTUICounterProbe", {
       configurable: true,
       value: probe,
@@ -68,8 +68,8 @@ async function expectCounterSequence(
       const frame = value as {
         width?: unknown;
         height?: unknown;
-        rows?: WebHostSurfaceCell[][];
-        deltaRows?: [number, WebHostSurfaceCell[]][];
+        rows?: HostWireCell[][];
+        deltaRows?: [number, HostWireCell[]][];
         encoding?: unknown;
       };
       if (
@@ -89,7 +89,7 @@ async function expectCounterSequence(
       return value;
     };
 
-    function rowText(row: WebHostSurfaceCell[]): string {
+    function rowText(row: HostWireCell[]): string {
       let output = "";
       let cursor = 0;
       for (const [column, cellText, span] of row ?? []) {
@@ -133,7 +133,7 @@ async function expectCounterSequence(
   }
 }
 
-type WebHostSurfaceCell = [
+type HostWireCell = [
   column: number,
   text: string,
   span: number,

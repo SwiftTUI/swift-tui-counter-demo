@@ -37,7 +37,7 @@ const renderer = rootEl().dataset.renderer === "dom" ? "dom" : "canvas";
 
 document.documentElement.classList.toggle("is-marketing-embed", isMarketingEmbed);
 
-interface WebHostFrameDiagnosticRecord {
+interface HostWireFrameDiagnosticRecord {
   format: "swift-tui-frame-diagnostics-v1";
   header: string[];
   fields: string[];
@@ -67,7 +67,7 @@ interface WebExampleInputWrittenEvent {
 // newer), defer to its declaration; otherwise add the seam locally so the
 // example still typechecks against the released package.
 type WebExampleSceneRuntimeOptions = WebHostSceneRuntimeOptions & {
-  onFrameDiagnostic?: (diagnostic: WebHostFrameDiagnosticRecord) => void;
+  onFrameDiagnostic?: (diagnostic: HostWireFrameDiagnosticRecord) => void;
 } & ("onSurfacePainted" extends keyof WebHostSceneRuntimeOptions
   ? unknown
   : { onSurfacePainted?: (event: WebExampleSurfacePaintedEvent) => void });
@@ -392,7 +392,7 @@ function webExampleRuntimeOptions(
   return runtimeOptions;
 }
 
-function collectFrameDiagnostic(diagnostic: WebHostFrameDiagnosticRecord): void {
+function collectFrameDiagnostic(diagnostic: HostWireFrameDiagnosticRecord): void {
   const row = Object.fromEntries(
     diagnostic.header.map((key, index) => [key, diagnostic.fields[index] ?? ""]),
   );

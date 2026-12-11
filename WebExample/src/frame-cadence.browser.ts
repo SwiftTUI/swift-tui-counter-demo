@@ -26,7 +26,7 @@ test("WebExample commits every authored counter activation in order", async () =
   await page.addInitScript(() => {
     const originalParse = JSON.parse;
     const samples: CounterFrame[] = [];
-    let rows: WebHostSurfaceCell[][] = [];
+    let rows: HostWireCell[][] = [];
     Object.defineProperty(window, "__swiftTUICounterFrames", {
       configurable: true,
       value: samples,
@@ -40,8 +40,8 @@ test("WebExample commits every authored counter activation in order", async () =
       const frame = value as {
         width?: unknown;
         height?: unknown;
-        rows?: WebHostSurfaceCell[][];
-        deltaRows?: [number, WebHostSurfaceCell[]][];
+        rows?: HostWireCell[][];
+        deltaRows?: [number, HostWireCell[]][];
         encoding?: unknown;
       };
       if (
@@ -65,7 +65,7 @@ test("WebExample commits every authored counter activation in order", async () =
       return value;
     };
 
-    function rowText(row: WebHostSurfaceCell[]): string {
+    function rowText(row: HostWireCell[]): string {
       let output = "";
       let cursor = 0;
       for (const [column, cellText, span] of row ?? []) {
@@ -111,7 +111,7 @@ test("WebExample commits every authored counter activation in order", async () =
   }
 });
 
-type WebHostSurfaceCell = [
+type HostWireCell = [
   column: number,
   text: string,
   span: number,

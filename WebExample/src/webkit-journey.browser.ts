@@ -34,7 +34,7 @@ test("WebExample counter survives the WebKit WASI journey", async () => {
   await page.addInitScript(() => {
     const originalParse = JSON.parse;
     const probe = { frameCount: 0, count: undefined as number | undefined };
-    let rows: WebHostSurfaceCell[][] = [];
+    let rows: HostWireCell[][] = [];
     Object.defineProperty(window, "__swiftTUIWebKitCounter", {
       configurable: true,
       value: probe,
@@ -48,8 +48,8 @@ test("WebExample counter survives the WebKit WASI journey", async () => {
       const frame = value as {
         width?: unknown;
         height?: unknown;
-        rows?: WebHostSurfaceCell[][];
-        deltaRows?: [number, WebHostSurfaceCell[]][];
+        rows?: HostWireCell[][];
+        deltaRows?: [number, HostWireCell[]][];
         encoding?: unknown;
       };
       if (
@@ -69,7 +69,7 @@ test("WebExample counter survives the WebKit WASI journey", async () => {
       return value;
     };
 
-    function rowText(row: WebHostSurfaceCell[]): string {
+    function rowText(row: HostWireCell[]): string {
       let output = "";
       let cursor = 0;
       for (const [column, cellText, span] of row ?? []) {
@@ -130,7 +130,7 @@ test("WebExample counter survives the WebKit WASI journey", async () => {
   }
 });
 
-type WebHostSurfaceCell = [
+type HostWireCell = [
   column: number,
   text: string,
   span: number,
