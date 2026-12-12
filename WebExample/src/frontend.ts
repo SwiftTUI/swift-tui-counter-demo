@@ -273,7 +273,7 @@ async function createController(
     initialSceneId: "counter",
     environment: {
       SWIFTTUI_APP_NAME: "SwiftTUI Counter",
-      ...(frameDiagnosticsEnabled() ? { SWIFTTUI_FRAME_DIAGNOSTICS: "1" } : {}),
+      ...(frameDiagnosticsEnabled() ? { SWIFTTUI_TRACE: "frame-diagnostics" } : {}),
       ...resolveProfileOverridesFromQuery(),
     },
     sceneRuntimeFactory: (options) =>
