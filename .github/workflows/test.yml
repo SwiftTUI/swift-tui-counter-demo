@@ -1,6 +1,6 @@
 name: Test
 
-# Lane shape (swift-tui-org plan 2026-08-25-001 Stage 4):
+# Lane shape (the coordination repo's plan 2026-08-25-001 Stage 4):
 #   * push / pull_request  — `linux-counter` (counter package build + tests)
 #                            and `web-counter` (the WebExample browser bundle,
 #                            now built on Linux: the wasm SDK, Binaryen, Node
