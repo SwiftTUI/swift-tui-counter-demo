@@ -1,8 +1,9 @@
 # SwiftTUI Counter Demo
 
-> One `CounterView` source runs on four hosts: a terminal, a native SwiftUI
-> window, the browser, and Android. This repository is the clonable demo behind
-> the live counter on [swifttui.sh](https://swifttui.sh).
+The unreleased `1.0.0-dev` branch runs the same `CounterView` in a terminal,
+a native SwiftUI window and the browser. SwiftPM fetches each SwiftTUI
+dependency from its `1.0.0-dev` branch at the revision in `Package.resolved`.
+For Android, use [the released app on `main`](https://github.com/SwiftTUI/swift-tui-counter-demo/tree/main/AndroidExample).
 
 ## What this demo shows
 
@@ -35,20 +36,17 @@ Each host declares its own `App` and connects it to the platform's infrastructur
 ## Quick start
 
 ```bash
-git clone https://github.com/SwiftTUI/swift-tui-counter-demo.git
+git clone -b 1.0.0-dev https://github.com/SwiftTUI/swift-tui-counter-demo.git
 cd swift-tui-counter-demo
-swift run --package-path counter counter
+swiftly run swift run --package-path counter counter
 ```
-
-If your default `swift` is older than 6.4, use [swiftly](https://www.swift.org/install) and the `swiftly run` commands.
-`swiftly run swift run --package-path counter counter`.
 
 ## Build and run each host
 
 ### 1. Run in the terminal
 
 ```bash
-swift run --package-path counter counter
+swiftly run swift run --package-path counter counter
 ```
 
 Click, or press `Space` or `Return`, to increment the counter. Press `Ctrl-C`
@@ -58,7 +56,7 @@ overlap; each ripple owns its animation state and removes itself on completion.
 ### 2. Run as a native macOS window
 
 ```bash
-swift run --package-path counter CounterSwiftUI
+swiftly run swift run --package-path counter CounterSwiftUI
 ```
 
 This command builds the macOS-only `CounterSwiftUI` target and opens a regular
@@ -72,7 +70,9 @@ mixed SwiftTUI + SwiftUI files need.
 ### 3. Run in the browser
 
 The browser host compiles the app to WebAssembly and mounts it on a canvas.
-It has two extra requirements:
+npm downloads `@swifttui/web` and `@swifttui/build` version `1.0.0-dev.1`
+from [the development branch](https://github.com/SwiftTUI/swift-tui-web/tree/1.0.0-dev/dev-packages).
+These packages support wire version 4. The build also uses the following tools.
 
 1. The `swift-6.4.3-RELEASE_wasm` Swift SDK. If the SDK is missing, the build
    stops and prints the exact install command.
@@ -98,6 +98,9 @@ See [`WebExample/README.md`](WebExample/README.md) for the embedding pattern
 and the production build.
 
 ### 4. Run on Android
+
+Use the following instructions on `main`. The released 0.22.1 Android
+artifacts cannot read wire version 4 from a clone of `1.0.0-dev`.
 
 ```bash
 cd AndroidExample

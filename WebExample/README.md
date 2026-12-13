@@ -4,6 +4,10 @@ This example is the reference embedding pattern for a SwiftTUI `App` in the
 browser. It does not use a terminal emulator. The build compiles the app to
 WebAssembly. Then `@swifttui/web` mounts the app with the Canvas or DOM renderer.
 
+This branch installs the `1.0.0-dev.1` builds of `@swifttui/web` and
+`@swifttui/build` directly from the `swift-tui-web` development branch.
+They use the same wire version as the Swift code.
+
 ## Requirements
 
 - Node.js 18 or later. Any npm setup works; Bun also works.
@@ -19,7 +23,8 @@ WebAssembly. Then `@swifttui/web` mounts the app with the Canvas or DOM renderer
 
 ```bash
 npm install        # once, in the repository root
-npm run dev        # in WebExample/
+cd WebExample
+npm run dev
 ```
 
 Then open <http://localhost:3000>.
@@ -32,11 +37,8 @@ select text while the application is interactive.
 across individual cells is limited in Chromium; browser/AT, mobile and
 performance qualification are incomplete. The demo is an evaluation surface,
 not a production-conformance claim. See the runtime's
-[DOM renderer documentation](https://github.com/SwiftTUI/swift-tui-web/tree/main/packages/web#renderers)
-for the full behavior and support boundary. Features documented at runtime HEAD
-can exceed those in this example's tagged 0.20.1 dependencies.
-Before 0.15.0, the semantic sidecar's bounds could lag the visible DOM layout
-after resize; the tagged runtime's correlated geometry addresses that boundary.
+[DOM renderer documentation](https://github.com/SwiftTUI/swift-tui-web/tree/1.0.0-dev/packages/web#renderers)
+for the full behavior and support boundary.
 Use the visible button for pointer interaction; keyboard activation also works.
 
 `dev` builds the Swift WASI artifacts first: `TerminalApp/dist/scene-manifest.json`
@@ -162,7 +164,7 @@ process and stall under Bun. Bun remains the unit-test and package runner.
 
 ## See also
 
-- [`SwiftUIExample`](https://github.com/SwiftTUI/swift-tui-examples/tree/main/SwiftUIExample): the larger native `SwiftUIHost` gallery example
+- [`SwiftUIExample`](https://github.com/SwiftTUI/swift-tui-examples/tree/1.0.0-dev/SwiftUIExample): the larger native `SwiftUIHost` gallery example
 - [`counter`](../counter/README.md): the shared counter app used by this browser build
-- [`@swifttui/web`](https://github.com/SwiftTUI/swift-tui-web/tree/main/packages/web): the browser runtime package
+- [`@swifttui/web`](https://github.com/SwiftTUI/swift-tui-web/tree/1.0.0-dev/packages/web): the browser runtime package
 - [DocC reference](https://swifttui.sh/docs/documentation/): the SwiftTUI API reference

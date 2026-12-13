@@ -1,5 +1,10 @@
 # Android Example
 
+> **Android on `1.0.0-dev`**
+> A clone of this branch cannot run the Android app. The Swift code uses wire
+> version 4, while the released 0.22.1 plugin and AAR support through version 3.
+> Use [the released app on `main`](https://github.com/SwiftTUI/swift-tui-counter-demo/tree/main/AndroidExample) for the instructions below.
+
 > The same `CounterView` as a native Android app. A Jetpack Compose screen hosts
 > the view that the terminal, SwiftUI, and browser hosts also run.
 
