@@ -4,7 +4,7 @@ This example is the reference embedding pattern for a SwiftTUI `App` in the
 browser. It does not use a terminal emulator. The build compiles the app to
 WebAssembly. Then `@swifttui/web` mounts the app with the Canvas or DOM renderer.
 
-This branch installs the `1.0.0-dev.1` builds of `@swifttui/web` and
+This branch installs the `1.0.0-dev.2` builds of `@swifttui/web` and
 `@swifttui/build` directly from the `swift-tui-web` development branch.
 They use the same wire version as the Swift code.
 
@@ -59,8 +59,8 @@ framework as well as the app: debug compiles fast but runs slower, release
 - `@swifttui/build` uses `SwiftTUIWASI` and `WASIRunner` in manifest mode. It
   packages the same `App` declaration as a static manifest and wasm file. Any
   static host can then deploy these files.
-- The WASI target reuses `CounterCore.CounterView`. Thus, the terminal, native
-  SwiftUI, browser, and Android hosts run the same view.
+- The WASI target reuses `CounterCore.CounterView`, the same view that runs
+  in the terminal and native SwiftUI window.
 
 ## What to copy when adopting this pattern
 

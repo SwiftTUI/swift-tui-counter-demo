@@ -1,13 +1,8 @@
 # Counter
 
-> One `CounterView` source, four hosts: the same view runs unchanged as a
-> terminal executable, a native SwiftUI window, a static WASI bundle in the
-> browser, and a native Android app. A SwiftTUI App targets every host without
-> per-target source forks.
->
-> This package holds the first three entry points. The Android entry point is
-> in [`../AndroidExample/`](../AndroidExample), because its Gradle build needs
-> its own SwiftPM package.
+> This package provides three entry points for the same `CounterView`. Run
+> it in a terminal or a native SwiftUI window, or build a static WASI bundle
+> for the browser.
 
 ## Demonstrates
 
@@ -86,5 +81,4 @@ view stays argument-free and its body builds.
 ## See also
 
 - [`../WebExample/`](../WebExample/): the full browser/WASI deployment shell that serves a `.wasm`.
-- [`../AndroidExample/`](../AndroidExample/): the Android host, which cross-compiles `CounterCore` to a native library.
 - [SwiftTUI DocC reference](https://swifttui.sh/docs/documentation/): `SwiftTUIRuntime`, `SwiftTUIWASI`, and `SwiftUIHost` API surface.

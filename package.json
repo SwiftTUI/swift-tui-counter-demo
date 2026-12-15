@@ -7,8 +7,8 @@
     "WebExample"
   ],
   "overrides": {
-    "@swifttui/build": "https://raw.githubusercontent.com/SwiftTUI/swift-tui-web/1.0.0-dev/dev-packages/swifttui-build-1.0.0-dev.1.tgz",
-    "@swifttui/web": "https://raw.githubusercontent.com/SwiftTUI/swift-tui-web/1.0.0-dev/dev-packages/swifttui-web-1.0.0-dev.1.tgz"
+    "@swifttui/build": "https://raw.githubusercontent.com/SwiftTUI/swift-tui-web/1.0.0-dev/dev-packages/swifttui-build-1.0.0-dev.2.tgz",
+    "@swifttui/web": "https://raw.githubusercontent.com/SwiftTUI/swift-tui-web/1.0.0-dev/dev-packages/swifttui-web-1.0.0-dev.2.tgz"
   },
   "scripts": {
     "check": "Scripts/check_counter_demo.sh --skip-clean",

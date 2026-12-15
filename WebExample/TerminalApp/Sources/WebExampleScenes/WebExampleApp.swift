@@ -3,9 +3,8 @@ import CounterCore
 // `CounterCore` does not, so it stays a plain (internal) import.
 public import SwiftTUIRuntime
 
-/// The browser deployment's `App`. Like every other host, it declares its own
-/// `App` over the shared `CounterView` from `CounterCore`, so the terminal,
-/// native SwiftUI, browser, and Android hosts all run the same view.
+/// The browser deployment's `App`. It uses the same `CounterView` from
+/// `CounterCore` as the terminal and native SwiftUI apps.
 ///
 /// The type is `public` because the wasm entry point lives in a separate
 /// executable target. If you fork this example, swap `CounterView` for your own

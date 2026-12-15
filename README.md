@@ -3,7 +3,6 @@
 The unreleased `1.0.0-dev` branch runs the same `CounterView` in a terminal,
 a native SwiftUI window and the browser. SwiftPM fetches each SwiftTUI
 dependency from its `1.0.0-dev` branch at the revision in `Package.resolved`.
-For Android, use [the released app on `main`](https://github.com/SwiftTUI/swift-tui-counter-demo/tree/main/AndroidExample).
 
 ## What this demo shows
 
@@ -14,14 +13,12 @@ Each host declares its own `App` and connects it to the platform's infrastructur
 - Terminal: simply annotates the `App` with `@main`
 - SwiftUI: use an @main SwiftUI app to host a `SwiftUIHostAppView` and `SwiftUIHostAppState`
 - Browser: pass the app definition to `WASIRunner.run`
-- Android: pass the app across the JNI in an `AndroidHostSceneHost`
 
 | Host | Entry point | Platform |
 | --- | --- | --- |
 | Terminal | [`counter/Sources/counter/`](counter/Sources/counter) | macOS, Linux |
 | Native SwiftUI window | [`counter/Sources/CounterSwiftUI/`](counter/Sources/CounterSwiftUI) | macOS |
 | Browser (WebAssembly) | [`WebExample/`](WebExample) | Any modern browser |
-| Android (Jetpack Compose) | [`AndroidExample/`](AndroidExample) | Android 9+, `arm64-v8a` |
 
 ## Requirements
 
@@ -31,8 +28,7 @@ Each host declares its own `App` and connects it to the platform's infrastructur
 - The native SwiftUI window requires macOS 15 or later.
 - The browser host requires Node.js 18 or later, a JavaScript package
   manager like npm, and `swift-6.4.3-RELEASE_wasm` installed via [swiftly](https://www.swift.org/install).
-- The Android host requires the Android SDK, an NDK, and the Swift Android SDK installed via [swiftly](https://www.swift.org/install).
-  
+
 ## Quick start
 
 ```bash
@@ -70,7 +66,7 @@ mixed SwiftTUI + SwiftUI files need.
 ### 3. Run in the browser
 
 The browser host compiles the app to WebAssembly and mounts it on a canvas.
-npm downloads `@swifttui/web` and `@swifttui/build` version `1.0.0-dev.1`
+npm downloads `@swifttui/web` and `@swifttui/build` version `1.0.0-dev.2`
 from [the development branch](https://github.com/SwiftTUI/swift-tui-web/tree/1.0.0-dev/dev-packages).
 These packages support wire version 4. The build also uses the following tools.
 
@@ -97,25 +93,6 @@ includes a `/dom.html` variant sharing the same WASM artifact.
 See [`WebExample/README.md`](WebExample/README.md) for the embedding pattern
 and the production build.
 
-### 4. Run on Android
-
-Use the following instructions on `main`. The released 0.22.1 Android
-artifacts cannot read wire version 4 from a clone of `1.0.0-dev`.
-
-```bash
-cd AndroidExample
-./gradlew :app:installDebug
-```
-
-The command builds the app for `arm64-v8a` and installs it on a connected
-device or emulator. A Gradle plugin cross-compiles the same scene to a native
-library, and a Compose `SwiftTUIHostView` renders it.
-
-This host needs the Android SDK, NDK `30.0.16248370`, and the
-`swift-6.4.3-RELEASE_android` Swift SDK. See
-[`AndroidExample/README.md`](AndroidExample/README.md) for the install steps
-and the four files that make up the integration.
-
 ### Choose debug or release
 
 SwiftTUI is a source dependency: each build compiles the framework together
@@ -137,7 +114,6 @@ bundle.
 | --- | --- |
 | [`counter/`](counter) | The core SwiftPM package: `CounterCore` (the shared view), `counter` (terminal executable), `CounterSwiftUI` (native macOS window), `CounterWASI` (browser/WASI executable) |
 | [`WebExample/`](WebExample) | The browser deployment shell: build scripts that compile the app for WASI and a static server with Canvas and DOM variants via `@swifttui/web`. The public website builds its live demo from this directory |
-| [`AndroidExample/`](AndroidExample) | The Android app: a Gradle project plus a small SwiftPM package that exposes `CounterCore` to the Android host as a native library |
 
 ## Checks
 
@@ -161,7 +137,6 @@ under Node with one worker and no retries.
 - [swift-tui-examples](https://github.com/SwiftTUI/swift-tui-examples): the full example roster
 - [swift-tui-swiftui](https://github.com/SwiftTUI/swift-tui-swiftui): the SwiftUI integration
 - [swift-tui-web](https://github.com/SwiftTUI/swift-tui-web): the browser/WASI integration
-- [swift-tui-android](https://github.com/SwiftTUI/swift-tui-android): the Android AAR and Gradle plugin
 - [SwiftTUI DocC reference](https://swifttui.sh/docs/documentation/): `SwiftTUIRuntime`, `SwiftTUIWASI`, and `SwiftUIHost` API surface
 
 ## License
