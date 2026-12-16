@@ -185,16 +185,18 @@ async function openCounter(browser: Browser, baseURL: string): Promise<CounterPa
     timeout: 30_000,
   });
   await page.waitForFunction(
-    () => window.__d1Probe?.count === 0,
+    () => window.__d1Probe?.count === 0 && window.__d1Probe.incrementPaint !== undefined,
     undefined,
     { polling: 100, timeout: 30_000 },
   );
 
   const count = () => page.evaluate(() => window.__d1Probe?.count);
   const probe = () => page.evaluate(() => window.__d1Probe);
+  // This viewport stays fixed. The ripple can move the painted "I" a full
+  // row beyond the button's hit area. Aim every click at the resting label.
+  const restingPaint = await page.evaluate(() => window.__d1Probe?.incrementPaint);
   const buttonCenter = () =>
-    page.evaluate(() => {
-      const paint = window.__d1Probe?.incrementPaint;
+    page.evaluate((paint) => {
       const canvas = document.querySelector<HTMLCanvasElement>("canvas.webhost-scene__surface");
       if (!paint || !canvas) throw new Error("the painted Increment control was not found");
       const rect = canvas.getBoundingClientRect();
@@ -202,7 +204,7 @@ async function openCounter(browser: Browser, baseURL: string): Promise<CounterPa
         x: rect.x + (paint.x * rect.width) / canvas.width,
         y: rect.y + (paint.y * rect.height) / canvas.height,
       };
-    });
+    }, restingPaint);
   return {
     page,
     context,

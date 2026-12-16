@@ -308,6 +308,15 @@ test("WebExample renders WASI surface frames into a nonblank canvas", async () =
       { polling: 100, timeout: 30_000 },
     );
 
+    // Use the site's minimum iframe height. A partially clipped figure still
+    // paints a nonblank surface and exposes a working Increment control.
+    await page.setViewportSize({ width: 538, height: 240 });
+    initialUrl.searchParams.set("embed", "marketing");
+    await page.goto(initialUrl.href, { waitUntil: "domcontentloaded" });
+    await page.waitForFunction(() => window.__swiftTUICounterCount === 0);
+    await increment.press("Enter");
+    await page.waitForFunction(() => window.__swiftTUICounterCount === 1);
+
     expect(runtimeErrors).toEqual([]);
   } finally {
     await page.close();

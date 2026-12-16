@@ -156,17 +156,8 @@ a:focus-visible {
   max-width: 100%;
   max-height: 100%;
   cursor: default !important;
-}
-
-#root[data-renderer="canvas"] .webhost-scene__terminal,
-#root[data-renderer="canvas"] .webhost-scene__terminal canvas {
   -webkit-user-select: none;
   user-select: none;
-}
-
-#root[data-renderer="dom"] .webhost-scene__surface--dom {
-  -webkit-user-select: text;
-  user-select: text;
 }
 
 .is-marketing-embed .terminal-shell {
@@ -175,6 +166,14 @@ a:focus-visible {
 
 .is-marketing-embed .terminal-topline {
   display: none;
+}
+
+/* The Canvas measures its line box to size the grid. Leave eleven rows
+   below the accessibility controls at the site's 240px minimum height. */
+@media (max-height: 288px) {
+  .is-marketing-embed .terminal-host canvas {
+    line-height: 1.15;
+  }
 }
 
 .example-error {

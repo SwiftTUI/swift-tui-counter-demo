@@ -18,10 +18,15 @@ export function counterValueFromRows(rows: string[]): number | undefined {
     ["┏━┓", "┣━┓", "┗━┛"], ["┏━┓", "  ┃", "  ╹"],
     ["┏━┓", "┣━┫", "┗━┛"], ["┏━┓", "┗━┫", "┗━┛"],
   ];
-  // The ripple counter paints a checkerboard outside its heavy panel border.
-  // Keep the panel interior at its original width so digit alignment survives.
-  const contentRows = rows.map((row) =>
-    row.match(/^[░▒]*┃( +.* +)┃[░▒]*$/u)?.[1] ?? row);
+  // The ripple paints half blocks in the padding and displaces the heavy
+  // border independently per row. Blank the margins in place so every
+  // stroke still has to match at its original column across all three rows.
+  const contentRows = rows.map((row) => {
+    if (!/[░▒▀]/u.test(row)) return row.match(/^┃( +.* +)┃$/u)?.[1] ?? row;
+    return row
+      .replace(/^[░▒┃]+|[░▒┃]+$/gu, (margin) => " ".repeat(margin.length))
+      .replace(/▀/gu, " ");
+  });
   for (let row = 0; row + 2 < contentRows.length; row += 1) {
     const lines = contentRows.slice(row, row + 3);
     const firstColumns = lines.map((line) => line.search(/\S/));

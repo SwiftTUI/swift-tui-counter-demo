@@ -1,13 +1,13 @@
 // Bundles the browser front end with esbuild and assembles the deployable
 // directories:
 //
-//   dist/        the web bundle: index.html, dom.html, index.js, index.css, and the
+//   dist/        the web bundle: index.html, index.js, index.css, and the
 //                wasm scene worker
 //   pages-dist/  dist/ plus TerminalApp/dist/ — the exact layout the public
 //                website deploys under /webexample/
 //
 // The script runs on Node 18+ or Bun; any npm setup can invoke it. Pass
-// --dev to skip minification, or --renderer=dom for a DOM default page.
+// --dev to skip minification.
 // Run scripts/build-terminal.mjs first; this
 // script only packages what that build produced.
 
@@ -16,8 +16,6 @@ import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import * as esbuild from "esbuild";
-import * as SwiftTUIBuild from "@swifttui/build";
-import { rendererFromArgs } from "./renderer.mjs";
 import { fail, note, step } from "./term-style.mjs";
 
 const scriptsDirectory = dirname(fileURLToPath(import.meta.url));
@@ -57,10 +55,10 @@ export function bundleOptionSets({ dev = false } = {}) {
 }
 
 /**
- * Write the default and DOM pages from src/index.html, pointed at the bundled
+ * Write the page from src/index.html, pointing it at the bundled
  * assets instead of the TypeScript sources.
  */
-export async function writeIndexHtml({ renderer = "canvas" } = {}) {
+export async function writeIndexHtml() {
   const source = await readFile(join(sourceDirectory, "index.html"), "utf8");
   const withScript = mustReplace(
     source,
@@ -73,22 +71,7 @@ export async function writeIndexHtml({ renderer = "canvas" } = {}) {
     '  <link rel="stylesheet" href="./index.css" />\n  </head>',
   );
   await mkdir(webDist, { recursive: true });
-  const pageFor = (mode) => mustReplace(
-    withStylesheet,
-    '<div id="root"></div>',
-    `<div id="root" data-renderer="${mode}"></div>`,
-  );
-  await writeFile(join(webDist, "index.html"), pageFor(renderer));
-  // Both pages use the same JS, worker, manifest and WASM artifact.
-  await writeFile(join(webDist, "dom.html"), pageFor("dom"));
-}
-
-/** Keep production and watch-mode assets aligned across builder versions. */
-export async function prepareDomFontAssets() {
-  // Builders older than 0.15.0 predate these assets and remain supported.
-  if (typeof SwiftTUIBuild.copyDomFontAssets === "function") {
-    await SwiftTUIBuild.copyDomFontAssets(terminalAppDist);
-  }
+  await writeFile(join(webDist, "index.html"), withStylesheet);
 }
 
 /**
@@ -126,8 +109,10 @@ const isMainScript =
   && import.meta.url === pathToFileURL(resolve(process.argv[1])).href;
 
 if (isMainScript) {
+  for (const flag of process.argv.slice(2)) {
+    if (flag !== "--dev" && flag !== "--") fail(`Unknown option: ${flag}`);
+  }
   const dev = process.argv.includes("--dev");
-  const renderer = rendererFromArgs(process.argv.slice(2));
   const startedAt = Date.now();
 
   step(`Bundle the front end (${dev ? "development" : "release"})`);
@@ -135,9 +120,8 @@ if (isMainScript) {
   for (const options of bundleOptionSets({ dev })) {
     await esbuild.build(options);
   }
-  await writeIndexHtml({ renderer });
-  await prepareDomFontAssets();
-  note(`dist/: index.html (${renderer}), dom.html, index.js, index.css, wasm-scene-worker.js`);
+  await writeIndexHtml();
+  note("dist/: index.html, index.js, index.css, wasm-scene-worker.js");
 
   step("Assemble pages-dist/");
   await composePagesDist();

@@ -2,7 +2,7 @@
 
 This example is the reference embedding pattern for a SwiftTUI `App` in the
 browser. It does not use a terminal emulator. The build compiles the app to
-WebAssembly. Then `@swifttui/web` mounts the app with the Canvas or DOM renderer.
+WebAssembly. Then `@swifttui/web` mounts the app with Canvas.
 
 This branch installs the `1.0.0-dev.2` builds of `@swifttui/web` and
 `@swifttui/build` directly from the `swift-tui-web` development branch.
@@ -29,16 +29,6 @@ npm run dev
 
 Then open <http://localhost:3000>.
 
-For the DOM-rendered variant, run `npm run dev:dom`. The same counter and WASM
-artifact are presented as selectable browser text. Hold Alt/Option and drag to
-select text while the application is interactive.
-
-**The DOM renderer is experimental.** Canvas remains the default. Native find
-across individual cells is limited in Chromium; browser/AT, mobile and
-performance qualification are incomplete. The demo is an evaluation surface,
-not a production-conformance claim. See the runtime's
-[DOM renderer documentation](https://github.com/SwiftTUI/swift-tui-web/tree/1.0.0-dev/packages/web#renderers)
-for the full behavior and support boundary.
 Use the visible button for pointer interaction; keyboard activation also works.
 
 `dev` builds the Swift WASI artifacts first: `TerminalApp/dist/scene-manifest.json`
@@ -98,13 +88,9 @@ This package has three cooperating parts:
   `WASIRunner.run(WebExampleApp.self)`.
 - **`scripts/`**: the build and serve scripts. They run on Node or Bun.
   `build-terminal.mjs` compiles the wasm and generates the manifest through
-  `@swifttui/build`. `build-web.mjs` bundles the front end with esbuild and
-  copies packaged DOM font assets into `TerminalApp/dist/` when the installed
-  builder provides `copyDomFontAssets`. The composed site artifact retains
-  those same-origin assets. Builders older than 0.15.0 have no packaged font
-  profile and remain supported.
-  `serve.mjs` serves the result with the isolation headers; watch mode also
-  copies the font profile when available.
+  `@swifttui/build`. `build-web.mjs` bundles the front end with esbuild.
+  `serve.mjs` serves the result with the isolation headers and supports
+  watch mode for front-end edits.
 - **`src/`**: the browser front end that mounts `WebHost` with the manifest
   and wasm file.
 
@@ -113,30 +99,9 @@ npm run build      # dist/ (web bundle) + pages-dist/ (web bundle + TerminalApp/
 npm start          # serve a production build on http://localhost:3000
 ```
 
-To make DOM rendering the default page:
-
-```bash
-npm run build:dom
-npm start
-```
-
-Both build modes also produce `dom.html`, so an ordinary `npm run build` serves
-the Canvas counter at `/` and the DOM counter at `/dom.html`. They share one
-JavaScript bundle, worker, scene manifest and WASM binary. `pages-dist/` includes
-both pages for static deployment; a renderer choice does not rebuild Swift
-differently.
-
-When the Swift artifact is already built, `npm run build:web:dom` repackages
-the default page as DOM without rebuilding WASM. The equivalent script flag is
-`node scripts/build-web.mjs --renderer=dom`; `--renderer=canvas` selects Canvas.
-Watch mode accepts the same flag. From the repository root, use
-`npm run build:webexample:dom` for a complete release DOM build.
-
-Runtimes older than 0.15.0 support this DOM variant with system fonts only.
-When the installed runtime and builder provide packaged DOM fonts (0.15.0 and
-newer), the build copies them and the DOM mount loads them from the same origin. The readiness signal
-waits for visible committed DOM rows in DOM mode and painted pixels in Canvas
-mode. Browser-native find and selection follow the installed runtime's limits.
+With an existing Swift build, `npm run build:web` repackages the Canvas page,
+JavaScript bundle, worker and stylesheet. The page signals readiness after
+the first painted frame.
 
 The website repository deploys `pages-dist/` under `/webexample/`. The public
 site uses it as the live demo in an iframe.
@@ -156,8 +121,7 @@ bun run test:browser:built           # same suite against an existing build
 ```
 
 The full browser command builds the bundle first, then drives Chromium and
-WebKit against the served demo, including `/dom.html` startup, increment input,
-resize and selectable text. Playwright Test runs one worker with no retries;
+WebKit against the served demo, including startup, input and frame updates. Playwright Test runs one worker with no retries;
 each specification keeps its explicit browser lanes and timeout. Its CLI runs
 under Node because the combined Chromium/WebKit journey can lose the WebKit
 process and stall under Bun. Bun remains the unit-test and package runner.

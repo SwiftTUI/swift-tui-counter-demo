@@ -6,14 +6,11 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build-terminal.mjs && node scripts/build-web.mjs",
-    "build:dom": "node scripts/build-terminal.mjs && node scripts/build-web.mjs --renderer=dom",
     "build:dev": "node scripts/build-terminal.mjs --configuration debug && node scripts/build-web.mjs --dev",
     "build:terminal": "node scripts/build-terminal.mjs",
     "build:terminal:dev": "node scripts/build-terminal.mjs --configuration debug",
     "build:web": "node scripts/build-web.mjs",
-    "build:web:dom": "node scripts/build-web.mjs --renderer=dom",
     "dev": "node scripts/build-terminal.mjs --configuration debug && node scripts/serve.mjs --watch",
-    "dev:dom": "node scripts/build-terminal.mjs --configuration debug && node scripts/serve.mjs --watch --renderer=dom",
     "start": "node scripts/serve.mjs",
     "test": "bun test",
     "typecheck": "tsc --noEmit -p tsconfig.json",
@@ -21,8 +18,8 @@
     "test:browser:built": "node scripts/playwright.mjs test"
   },
   "dependencies": {
-    "@swifttui/build": "https://raw.githubusercontent.com/SwiftTUI/swift-tui-web/1.0.0-dev/dev-packages/swifttui-build-1.0.0-dev.2.tgz",
-    "@swifttui/web": "https://raw.githubusercontent.com/SwiftTUI/swift-tui-web/1.0.0-dev/dev-packages/swifttui-web-1.0.0-dev.2.tgz"
+    "@swifttui/build": "https://raw.githubusercontent.com/SwiftTUI/swift-tui-web/1.0.0-dev/dev-packages/swifttui-build-1.0.0-dev.6.tgz",
+    "@swifttui/web": "https://raw.githubusercontent.com/SwiftTUI/swift-tui-web/1.0.0-dev/dev-packages/swifttui-web-1.0.0-dev.6.tgz"
   },
   "devDependencies": {
     "@playwright/test": "1.62.1",

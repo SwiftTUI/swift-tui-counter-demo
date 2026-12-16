@@ -28,3 +28,13 @@ test("the ripple counter's checkerboard and border surround the painted figure",
     "░▒┗━━━━━━━━━┛▒░",
   ])).toBe(2);
 });
+
+test("moving ripple margins preserve the exact visible digit columns", () => {
+  const rows = [
+    "░▒┃┃▀▀╺┓▀┏━┓▀▀┃▒░",
+    "▒░▒▀▀▀▀┃▀┃┃┃▀▀▀░▒",
+    "░▒░┃▀▀╺┻╸┗━┛▀┃┃▒░",
+  ];
+  expect(counterValueFromRows(rows)).toBe(10);
+  expect(counterValueFromRows([rows[0]!, " " + rows[1], rows[2]!])).toBeUndefined();
+});
