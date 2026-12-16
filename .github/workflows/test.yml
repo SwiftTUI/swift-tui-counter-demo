@@ -6,8 +6,8 @@ name: Test
 #                            now built on Linux: the wasm SDK, Binaryen, Node
 #                            and Bun are all Linux-available, so the macOS
 #                            runner it used to occupy bought nothing).
-#   * tag push (`*.*.*`)   — the above plus `macos-counter` (the SwiftUI host
-#                            target and WebExample/TerminalApp); a release
+#   * tag push (`*.*.*`)   — the above plus `macos-counter` (the counter
+#                            package and WebExample/TerminalApp); a release
 #                            needs all three green.
 #   * nightly schedule     — `macos-counter`, guarded by lane-verdict-probe so
 #                            it exits in under a minute when nothing landed.
@@ -249,7 +249,7 @@ jobs:
   macos-counter:
     name: macOS counter + TerminalApp
     # Off the push path (plan 2026-08-25-001 Stage 4): the Linux jobs carry
-    # the per-push signal; the Apple-only SwiftUI host target runs
+    # the per-push signal. The macOS package builds and tests run
     # nightly-if-changed, at every tag (required for a release), and on demand.
     needs: changes
     if: needs.changes.outputs.changed == 'true'

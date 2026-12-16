@@ -1,21 +1,16 @@
 # Counter
 
-> This package provides three entry points for the same `CounterView`. Run
-> it in a terminal or a native SwiftUI window, or build a static WASI bundle
+> Run the same `CounterView` in a terminal or build a static WASI bundle
 > for the browser.
 
 ## Demonstrates
 
-- `SwiftTUIRuntime` is the host-neutral authoring layer, not the `SwiftTUI`
-  'batteries included' terminal umbrella-module.
-- One `CounterView` source compiles for each host, including WASI.
+- `CounterCore` uses `SwiftTUIRuntime` to share one `CounterView` between
+  the terminal and WASI executables.
 - Each host declares its own `App` over that shared view.
 - The terminal host puts `@main` on its own `App` and uses the `SwiftTUI`
   umbrella runner.
-- `SwiftUIHostAppView` from `swift-tui-swiftui` mounts the app in a native
-  `SwiftUI.Scene` and `WindowGroup` on macOS.
 - `SwiftTUIWASI` runs the app through `WASIRunner.run` in the browser.
-
 
 ## Controls
 
@@ -27,23 +22,12 @@
 ## Build and Run
 
 Use [swiftly](https://www.swift.org/install) to install Swift 6.4 and the SDKs described here.
-An Xcode Swift 6.4+ toolchain will only be able to build the terminal and SwiftUI examples.
+An Xcode Swift 6.4+ toolchain can build the terminal executable.
 
 ### Terminal
 
 ```bash
 swiftly run swift run --package-path counter counter
-```
-
-### SwiftUI
-Run the app in a **native SwiftUI window**.
-
-The native SwiftUI host, `CounterSwiftUI`, is a macOS-only target.
-`Package.swift` guards it with `#if os(macOS)`. Other platforms do not build
-this target.
-
-```bash
-swiftly run swift run --package-path counter CounterSwiftUI
 ```
 
 ### Browser / WASI
@@ -81,4 +65,4 @@ view stays argument-free and its body builds.
 ## See also
 
 - [`../WebExample/`](../WebExample/): the full browser/WASI deployment shell that serves a `.wasm`.
-- [SwiftTUI DocC reference](https://swifttui.sh/docs/documentation/): `SwiftTUIRuntime`, `SwiftTUIWASI`, and `SwiftUIHost` API surface.
+- [SwiftTUI DocC reference](https://swifttui.sh/docs/documentation/) for `SwiftTUIRuntime` and `SwiftTUIWASI`.

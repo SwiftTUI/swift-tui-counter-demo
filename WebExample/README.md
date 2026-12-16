@@ -4,7 +4,7 @@ This example is the reference embedding pattern for a SwiftTUI `App` in the
 browser. It does not use a terminal emulator. The build compiles the app to
 WebAssembly. Then `@swifttui/web` mounts the app with Canvas.
 
-This branch installs the `1.0.0-dev.2` builds of `@swifttui/web` and
+[`package.json`](package.json) selects builds of `@swifttui/web` and
 `@swifttui/build` directly from the `swift-tui-web` development branch.
 They use the same wire version as the Swift code.
 
@@ -50,7 +50,7 @@ framework as well as the app: debug compiles fast but runs slower, release
   packages the same `App` declaration as a static manifest and wasm file. Any
   static host can then deploy these files.
 - The WASI target reuses `CounterCore.CounterView`, the same view that runs
-  in the terminal and native SwiftUI window.
+  in the terminal.
 
 ## What to copy when adopting this pattern
 
@@ -128,7 +128,6 @@ process and stall under Bun. Bun remains the unit-test and package runner.
 
 ## See also
 
-- [`SwiftUIExample`](https://github.com/SwiftTUI/swift-tui-examples/tree/1.0.0-dev/SwiftUIExample): the larger native `SwiftUIHost` gallery example
 - [`counter`](../counter/README.md): the shared counter app used by this browser build
 - [`@swifttui/web`](https://github.com/SwiftTUI/swift-tui-web/tree/1.0.0-dev/packages/web): the browser runtime package
 - [DocC reference](https://swifttui.sh/docs/documentation/): the SwiftTUI API reference

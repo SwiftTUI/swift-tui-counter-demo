@@ -2,8 +2,7 @@
 
 import PackageDescription
 
-var platforms: [SupportedPlatform]? = nil
-var targets: [Target] = [
+let targets: [Target] = [
   // Shared, host-neutral core. Depends on the runtime/authoring layer only —
   // NOT the `SwiftTUI` convenience umbrella, whose default runner serves over
   // HTTP via the built-in `SwiftTUIWebHost` server (→ POSIX sockets and
@@ -60,7 +59,7 @@ var targets: [Target] = [
     dependencies: ["CounterCore"]
   ),
 ]
-var products: [Product] = [
+let products: [Product] = [
   .library(
     name: "CounterCore",
     targets: ["CounterCore"]
@@ -74,32 +73,15 @@ var products: [Product] = [
     targets: ["CounterWASI"]
   ),
 ]
-#if os(macOS)
-  platforms = [.macOS(.v15)]
-  targets += [
-    .executableTarget(
-      name: "CounterSwiftUI",
-      dependencies: [
-        "CounterCore",
-        .product(name: "SwiftUIHost", package: "swift-tui-swiftui"),
-      ]
-    )
-  ]
-  products += [
-    .executable(name: "CounterSwiftUI", targets: ["CounterSwiftUI"])
-  ]
-#endif
 
 let package = Package(
   name: "counter",
-  platforms: platforms,
+  platforms: [.macOS(.v15)],
   products: products,
   dependencies: [
     .package(url: "https://github.com/SwiftTUI/swift-tui.git", branch: "1.0.0-dev"),
     .package(
       url: "https://github.com/SwiftTUI/swift-tui-effects.git", branch: "1.0.0-dev"),
-    .package(
-      url: "https://github.com/SwiftTUI/swift-tui-swiftui.git", branch: "1.0.0-dev"),
   ],
   targets: targets,
   swiftLanguageModes: [.v6]

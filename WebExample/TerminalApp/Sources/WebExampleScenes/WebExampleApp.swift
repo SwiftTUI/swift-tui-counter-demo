@@ -4,7 +4,7 @@ import CounterCore
 public import SwiftTUIRuntime
 
 /// The browser deployment's `App`. It uses the same `CounterView` from
-/// `CounterCore` as the terminal and native SwiftUI apps.
+/// `CounterCore` as the terminal app.
 ///
 /// The type is `public` because the wasm entry point lives in a separate
 /// executable target. If you fork this example, swap `CounterView` for your own

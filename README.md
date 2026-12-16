@@ -1,23 +1,20 @@
 # SwiftTUI Counter Demo
 
-The unreleased `1.0.0-dev` branch runs the same `CounterView` in a terminal,
-a native SwiftUI window and the browser. SwiftPM fetches each SwiftTUI
-dependency from its `1.0.0-dev` branch at the revision in `Package.resolved`.
+The unreleased `1.0.0-dev` branch runs the same `CounterView` in a terminal
+and the browser. SwiftPM fetches each SwiftTUI dependency from its
+`1.0.0-dev` branch at the revision in `Package.resolved`.
 
 ## What this demo shows
 
 [`counter/Sources/CounterCore/CounterView.swift`](counter/Sources/CounterCore/CounterView.swift)
-contains the full app: one `View`. Every host compiles this one file.
+contains the shared view. Both hosts compile this one file.
 
-Each host declares its own `App` and connects it to the platform's infrastructure.
-- Terminal: simply annotates the `App` with `@main`
-- SwiftUI: use an @main SwiftUI app to host a `SwiftUIHostAppView` and `SwiftUIHostAppState`
-- Browser: pass the app definition to `WASIRunner.run`
+Each host declares its own `App`. The terminal executable uses `@main`.
+The browser executable passes the app definition to `WASIRunner.run`.
 
 | Host | Entry point | Platform |
 | --- | --- | --- |
 | Terminal | [`counter/Sources/counter/`](counter/Sources/counter) | macOS, Linux |
-| Native SwiftUI window | [`counter/Sources/CounterSwiftUI/`](counter/Sources/CounterSwiftUI) | macOS |
 | Browser (WebAssembly) | [`WebExample/`](WebExample) | Any modern browser |
 
 ## Requirements
@@ -25,7 +22,6 @@ Each host declares its own `App` and connects it to the platform's infrastructur
 - Swift 6.4 or later, for every host. This is best installed with
   [swiftly](https://www.swift.org/install). This repository pins its
   toolchain in `.swift-version`, and swiftly reads that file.
-- The native SwiftUI window requires macOS 15 or later.
 - The browser host requires Node.js 18 or later, a JavaScript package
   manager like npm, and `swift-6.4.3-RELEASE_wasm` installed via [swiftly](https://www.swift.org/install).
 
@@ -49,26 +45,12 @@ Click, or press `Space` or `Return`, to increment the counter. Press `Ctrl-C`
 to quit. Each increment starts an independent ripple. Rapid increments can
 overlap; each ripple owns its animation state and removes itself on completion.
 
-### 2. Run as a native macOS window
-
-```bash
-swiftly run swift run --package-path counter CounterSwiftUI
-```
-
-This command builds the macOS-only `CounterSwiftUI` target and opens a regular
-`SwiftUI::WindowGroup` that hosts the same scene. To use Xcode: open
-[`counter/Package.swift`](counter/Package.swift), select the `CounterSwiftUI`
-scheme, and run.  
-Read [`SwiftUIHostApp.swift`](counter/Sources/CounterSwiftUI/SwiftUIHostApp.swift)
-for the host pattern, including the `SwiftUI::` module-selector syntax that
-mixed SwiftTUI + SwiftUI files need.
-
-### 3. Run in the browser
+### 2. Run in the browser
 
 The browser host compiles the app to WebAssembly and mounts it on a canvas.
-npm downloads `@swifttui/web` and `@swifttui/build` version `1.0.0-dev.2`
+[`WebExample/package.json`](WebExample/package.json) pins `@swifttui/web` and `@swifttui/build`
 from [the development branch](https://github.com/SwiftTUI/swift-tui-web/tree/1.0.0-dev/dev-packages).
-These packages support wire version 4. The build also uses the following tools.
+The build also uses the following tools.
 
 1. The `swift-6.4.3-RELEASE_wasm` Swift SDK. If the SDK is missing, the build
    stops and prints the exact install command.
@@ -90,9 +72,8 @@ and the production build.
 
 ### Choose debug or release
 
-SwiftTUI is a source dependency: each build compiles the framework together
-with the app, and the build configuration applies to both. This is different
-from SwiftUI, which ships as a prebuilt system framework. The trade-off:
+SwiftPM compiles SwiftTUI together with the app. The build configuration
+applies to both.
 
 - A **release** build optimizes the framework, so it is slow to compile.
 - A **debug** build compiles fast, but the unoptimized framework is slow at
@@ -107,7 +88,7 @@ bundle.
 
 | Path | Role |
 | --- | --- |
-| [`counter/`](counter) | The core SwiftPM package: `CounterCore` (the shared view), `counter` (terminal executable), `CounterSwiftUI` (native macOS window), `CounterWASI` (browser/WASI executable) |
+| [`counter/`](counter) | `CounterCore` (the shared view), `counter` (terminal executable) and `CounterWASI` (browser/WASI executable) |
 | [`WebExample/`](WebExample) | The browser deployment shell: build scripts that compile the app for WASI and a static server with a Canvas page via `@swifttui/web`. The public website builds its live demo from this directory |
 
 ## Checks
@@ -130,9 +111,8 @@ under Node with one worker and no retries.
 
 - [SwiftTUI](https://github.com/SwiftTUI/swift-tui): the framework
 - [swift-tui-examples](https://github.com/SwiftTUI/swift-tui-examples): the full example roster
-- [swift-tui-swiftui](https://github.com/SwiftTUI/swift-tui-swiftui): the SwiftUI integration
 - [swift-tui-web](https://github.com/SwiftTUI/swift-tui-web): the browser/WASI integration
-- [SwiftTUI DocC reference](https://swifttui.sh/docs/documentation/): `SwiftTUIRuntime`, `SwiftTUIWASI`, and `SwiftUIHost` API surface
+- [SwiftTUI DocC reference](https://swifttui.sh/docs/documentation/) for `SwiftTUIRuntime` and `SwiftTUIWASI`
 
 ## License
 

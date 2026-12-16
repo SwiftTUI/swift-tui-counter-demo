@@ -21,7 +21,6 @@ checkouts are required.
 Suites:
   linux  Build the counter package (debug + release) and run CounterCoreTests.
   macos  Linux coverage plus the WebExample/TerminalApp package (build + test).
-         On macOS the counter build also covers the CounterSwiftUI host target.
   web    Install the workspace, run Bun unit tests, and build
          the WebExample browser bundle (requires the swift-6.4.3-RELEASE_wasm
          SDK, Node, and Binaryen).

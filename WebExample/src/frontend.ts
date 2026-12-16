@@ -1,7 +1,7 @@
 // frontend.ts
 //
 // The reference embedding path for a single SwiftTUI scene. The Swift app
-// wraps the same CounterView used by the terminal and native SwiftUI hosts.
+// wraps the same CounterView used by the terminal host.
 //
 // The load-bearing part is small: `createController` below wires
 // `createWebHostApp` (the mount) to `createWasmSceneRuntimeFactory` (the wasm
