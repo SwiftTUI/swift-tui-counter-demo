@@ -19,7 +19,7 @@ let package = Package(
     ),
   ],
   dependencies: [
-    .package(url: "https://github.com/SwiftTUI/swift-tui.git", branch: "1.0.0-dev"),
+    .package(url: "https://github.com/SwiftTUI/swift-tui-core.git", exact: "1.0.0-alpha.2"),
     .package(path: "../../counter"),
   ],
   targets: [
@@ -34,7 +34,7 @@ let package = Package(
       name: "WebExampleApp",
       dependencies: [
         "WebExampleScenes",
-        .product(name: "SwiftTUIWASI", package: "swift-tui"),
+        .product(name: "SwiftTUIWASI", package: "swift-tui-core"),
       ],
       path: "Sources/TerminalApp"
     ),

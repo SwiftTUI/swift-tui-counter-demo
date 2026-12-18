@@ -5,7 +5,7 @@ browser. It does not use a terminal emulator. The build compiles the app to
 WebAssembly. Then `@swifttui/web` mounts the app with Canvas.
 
 [`package.json`](package.json) selects builds of `@swifttui/web` and
-`@swifttui/build` directly from the `swift-tui-web` development branch.
+`@swifttui/build` from the same immutable `swift-tui-web` commit as the workspace lock.
 They use the same wire version as the Swift code.
 
 ## Requirements
@@ -129,5 +129,5 @@ process and stall under Bun. Bun remains the unit-test and package runner.
 ## See also
 
 - [`counter`](../counter/README.md): the shared counter app used by this browser build
-- [`@swifttui/web`](https://github.com/SwiftTUI/swift-tui-web/tree/1.0.0-dev/packages/web): the browser runtime package
+- [`@swifttui/web`](https://github.com/SwiftTUI/swift-tui-web/tree/4d18fd11ecf273879947a71274ca8ec70e8da58c/packages/web): the browser runtime package
 - [DocC reference](https://swifttui.sh/docs/documentation/): the SwiftTUI API reference

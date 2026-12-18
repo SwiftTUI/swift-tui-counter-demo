@@ -15,7 +15,7 @@ usage() {
 Usage: Scripts/check_counter_demo.sh [--linux-only|--macos-only|--web-only] [--skip-clean] [--skip-bun-install]
 
 Builds and tests the SwiftTUI counter demo. By default the packages resolve
-public SwiftTUI 1.0.0-dev branches and matching web archives. No sibling
+pinned SwiftTUI alpha tags and matching web archives. No sibling
 checkouts are required.
 
 Suites:
