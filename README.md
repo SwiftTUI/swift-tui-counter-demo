@@ -1,7 +1,7 @@
 # SwiftTUI Counter Demo
 
 This release runs the same `CounterView` in a terminal and the browser.
-SwiftPM pins SwiftTUI and Effects to `1.0.0-alpha.3` and Core to `1.0.0-alpha.4`.
+SwiftPM pins SwiftTUI and Effects to `1.0.0-alpha.4` and Core to `1.0.0-alpha.5`.
 Keep the exact pins when adapting this example. APIs may change between alphas.
 
 ## What this demo shows
@@ -28,7 +28,7 @@ The browser executable passes the app definition to `WASIRunner.run`.
 ## Quick start
 
 ```bash
-git clone -b 1.0.0-alpha.3 https://github.com/SwiftTUI/swift-tui-counter-demo.git
+git clone -b 1.0.0-alpha.4 https://github.com/SwiftTUI/swift-tui-counter-demo.git
 cd swift-tui-counter-demo
 swiftly run swift run --package-path counter counter
 ```
