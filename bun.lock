@@ -7,10 +7,10 @@
     },
     "WebExample": {
       "name": "web-example",
-      "version": "1.0.0-alpha.5",
+      "version": "1.0.0-alpha.6",
       "dependencies": {
-        "@swifttui/build": "https://raw.githubusercontent.com/SwiftTUI/swift-tui-web/4d18fd11ecf273879947a71274ca8ec70e8da58c/dev-packages/swifttui-build-1.0.0-dev.14.tgz",
-        "@swifttui/web": "https://raw.githubusercontent.com/SwiftTUI/swift-tui-web/4d18fd11ecf273879947a71274ca8ec70e8da58c/dev-packages/swifttui-web-1.0.0-dev.14.tgz",
+        "@swifttui/build": "https://raw.githubusercontent.com/SwiftTUI/swift-tui-web/9e762c1926ecba7af4de468300491e84ef81c3dd/dev-packages/swifttui-build-1.0.0-dev.18.tgz",
+        "@swifttui/web": "https://raw.githubusercontent.com/SwiftTUI/swift-tui-web/9e762c1926ecba7af4de468300491e84ef81c3dd/dev-packages/swifttui-web-1.0.0-dev.18.tgz",
       },
       "devDependencies": {
         "@playwright/test": "1.62.1",
@@ -21,8 +21,8 @@
     },
   },
   "overrides": {
-    "@swifttui/build": "https://raw.githubusercontent.com/SwiftTUI/swift-tui-web/4d18fd11ecf273879947a71274ca8ec70e8da58c/dev-packages/swifttui-build-1.0.0-dev.14.tgz",
-    "@swifttui/web": "https://raw.githubusercontent.com/SwiftTUI/swift-tui-web/4d18fd11ecf273879947a71274ca8ec70e8da58c/dev-packages/swifttui-web-1.0.0-dev.14.tgz",
+    "@swifttui/build": "https://raw.githubusercontent.com/SwiftTUI/swift-tui-web/9e762c1926ecba7af4de468300491e84ef81c3dd/dev-packages/swifttui-build-1.0.0-dev.18.tgz",
+    "@swifttui/web": "https://raw.githubusercontent.com/SwiftTUI/swift-tui-web/9e762c1926ecba7af4de468300491e84ef81c3dd/dev-packages/swifttui-web-1.0.0-dev.18.tgz",
   },
   "packages": {
     "@bjorn3/browser_wasi_shim": ["@bjorn3/browser_wasi_shim@0.4.2", "", {}, "sha512-/iHkCVUG3VbcbmEHn5iIUpIrh7a7WPiwZ3sHy4HZKZzBdSadwdddYDZAII2zBvQYV0Lfi8naZngPCN7WPHI/hA=="],
@@ -81,9 +81,9 @@
 
     "@playwright/test": ["@playwright/test@1.62.1", "", { "dependencies": { "playwright": "1.62.1" }, "bin": { "playwright": "cli.js" } }, "sha512-DTcUc8qii+cpHvtOwggMtBRMjKZHXYWdw8syRYu2vtzuq4Wxphqq4NfCs5Zt44L6mA8rfDfj+PHnxFc/FeK6mQ=="],
 
-    "@swifttui/build": ["@swifttui/build@https://raw.githubusercontent.com/SwiftTUI/swift-tui-web/4d18fd11ecf273879947a71274ca8ec70e8da58c/dev-packages/swifttui-build-1.0.0-dev.14.tgz", { "dependencies": { "@swifttui/web": "https://raw.githubusercontent.com/SwiftTUI/swift-tui-web/4d18fd11ecf273879947a71274ca8ec70e8da58c/dev-packages/swifttui-web-1.0.0-dev.14.tgz" }, "bin": { "swifttui-web": "./dist/cli.js" } }, "sha512-gfNgp/1mmA3d/C1u0jPPRhgWTs4TjL2yL3i+Ez6X8N/DSdsGAOMqMOq6AcH7eoT4CjUviCZvCuqeEAVP6Rlrzw=="],
+    "@swifttui/build": ["@swifttui/build@https://raw.githubusercontent.com/SwiftTUI/swift-tui-web/9e762c1926ecba7af4de468300491e84ef81c3dd/dev-packages/swifttui-build-1.0.0-dev.18.tgz", { "dependencies": { "@swifttui/web": "https://raw.githubusercontent.com/SwiftTUI/swift-tui-web/9e762c1926ecba7af4de468300491e84ef81c3dd/dev-packages/swifttui-web-1.0.0-dev.18.tgz" }, "bin": { "swifttui-web": "./dist/cli.js" } }, "sha512-fEgEtKV8Dt97ioXMrIx1oRMwXaKIN8Fn7mkVz+H76Iv2o93o+JgRy5+K3tya84q4dt/7ZjkCiSTctJs7eZ8SjQ=="],
 
-    "@swifttui/web": ["@swifttui/web@https://raw.githubusercontent.com/SwiftTUI/swift-tui-web/4d18fd11ecf273879947a71274ca8ec70e8da58c/dev-packages/swifttui-web-1.0.0-dev.14.tgz", { "dependencies": { "@bjorn3/browser_wasi_shim": "^0.4.2" } }, "sha512-bRstIE4JuqWlH8ll6E92oxUpk8pRGklJgYx8RRC/nxXPtsLhrE2zzWwpl8I24EU2rlC8ctqgqNv8ANJGmCyyfA=="],
+    "@swifttui/web": ["@swifttui/web@https://raw.githubusercontent.com/SwiftTUI/swift-tui-web/9e762c1926ecba7af4de468300491e84ef81c3dd/dev-packages/swifttui-web-1.0.0-dev.18.tgz", { "dependencies": { "@bjorn3/browser_wasi_shim": "^0.4.2" } }, "sha512-rRNwr11GaeZ4SV42SbPs9XLXRq1wuDvB4Uu41whioa2NlaIOImG9OF9iyJagk8H7jl85a8LRodt3x9r/fq5z+g=="],
 
     "@types/bun": ["@types/bun@1.3.14", "", { "dependencies": { "bun-types": "1.3.14" } }, "sha512-h1hFqFVcvAvD9j9K7ZW7vd82aSA+rTdznZa+5bwvCwqSB1jmmfLcbIWhOLx1/+boy/xmjgCs/OMUL8hRJSmnPw=="],
 

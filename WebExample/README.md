@@ -129,5 +129,5 @@ process and stall under Bun. Bun remains the unit-test and package runner.
 ## See also
 
 - [`counter`](../counter/README.md): the shared counter app used by this browser build
-- [`@swifttui/web`](https://github.com/SwiftTUI/swift-tui-web/tree/4d18fd11ecf273879947a71274ca8ec70e8da58c/packages/web): the browser runtime package
+- [`@swifttui/web`](https://github.com/SwiftTUI/swift-tui-web/tree/9e762c1926ecba7af4de468300491e84ef81c3dd/packages/web): the browser runtime package
 - [DocC reference](https://swifttui.sh/docs/documentation/): the SwiftTUI API reference
