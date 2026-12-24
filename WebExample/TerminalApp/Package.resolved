@@ -1,5 +1,5 @@
 {
-  "originHash" : "def9a96654179e58f0c0406d5d0e5b525e4561cf5a04673093522f95d6e59f36",
+  "originHash" : "d3acebb94dd623e24db0e3aebad5046b5d17aa5801a6a008865549b7d24fa828",
   "pins" : [
     {
       "identity" : "swift-argument-parser",
@@ -24,8 +24,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/SwiftTUI/swift-tui.git",
       "state" : {
-        "revision" : "f266fbab5abe517b91ae01293071a7b2e8f4ba87",
-        "version" : "1.0.0-alpha.6"
+        "revision" : "4df12340bb629293fe7f5369ca7f7aeac5d02bc9",
+        "version" : "1.0.0-alpha.7"
       }
     },
     {
@@ -33,8 +33,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/SwiftTUI/swift-tui-core.git",
       "state" : {
-        "revision" : "b38e1f313f6c5255152288d4b2dab1d0f5db11dc",
-        "version" : "1.0.0-alpha.7"
+        "revision" : "ff38ec65d359ee671ee704290dd5dfcffc2f1bab",
+        "version" : "1.0.0-alpha.8"
       }
     },
     {
@@ -42,8 +42,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/SwiftTUI/swift-tui-effects.git",
       "state" : {
-        "revision" : "124f00d2acd6cef8eef1907ea87a94f7f5631b38",
-        "version" : "1.0.0-alpha.6"
+        "revision" : "3c60e4ee8026bc148815684bb437d86281e1966e",
+        "version" : "1.0.0-alpha.7"
       }
     }
   ],

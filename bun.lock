@@ -7,7 +7,7 @@
     },
     "WebExample": {
       "name": "web-example",
-      "version": "1.0.0-alpha.6",
+      "version": "1.0.0-alpha.7",
       "dependencies": {
         "@swifttui/build": "https://raw.githubusercontent.com/SwiftTUI/swift-tui-web/9e762c1926ecba7af4de468300491e84ef81c3dd/dev-packages/swifttui-build-1.0.0-dev.18.tgz",
         "@swifttui/web": "https://raw.githubusercontent.com/SwiftTUI/swift-tui-web/9e762c1926ecba7af4de468300491e84ef81c3dd/dev-packages/swifttui-web-1.0.0-dev.18.tgz",
