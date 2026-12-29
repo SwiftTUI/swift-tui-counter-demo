@@ -49,11 +49,11 @@ overlap; each ripple owns its animation state and removes itself on completion.
 
 The browser host compiles the app to WebAssembly and mounts it on a canvas.
 [`WebExample/package.json`](WebExample/package.json) pins `@swifttui/web` and `@swifttui/build`
-from [the matching web revision](https://github.com/SwiftTUI/swift-tui-web/tree/9e762c1926ecba7af4de468300491e84ef81c3dd/dev-packages).
+from [the matching web revision](https://github.com/SwiftTUI/swift-tui-web/tree/b38b85bd9487b3def34d7990d17145a3218d7dc7/dev-packages).
 Run `npm install` from the repository root so npm applies both overrides.
 With Bun, keep the checked-in `bun.lock` and run `bun install --frozen-lockfile`
-at the root. Bun 1.3.14 can follow the build archive’s development branch
-URL if you delete the lock.
+at the root. The build package requires the same runtime version as a peer.
+Update both archive URLs and the workspace overrides together.
 
 The build also uses the following tools.
 
