@@ -1,7 +1,7 @@
 # SwiftTUI Counter Demo
 
 This release runs the same `CounterView` in a terminal and the browser.
-SwiftPM pins SwiftTUI and Effects to `1.0.0-alpha.7` and Core to `1.0.0-alpha.8`.
+SwiftPM pins SwiftTUI and Effects to `1.0.0-alpha.8` and Core to `1.0.0-alpha.9`.
 Keep the exact pins when adapting this example. APIs may change between alphas.
 
 ## What this demo shows
@@ -28,7 +28,7 @@ The browser executable passes the app definition to `WASIRunner.run`.
 ## Quick start
 
 ```bash
-git clone -b 1.0.0-alpha.7 https://github.com/SwiftTUI/swift-tui-counter-demo.git
+git clone -b 1.0.0-alpha.8 https://github.com/SwiftTUI/swift-tui-counter-demo.git
 cd swift-tui-counter-demo
 swiftly run swift run --package-path counter counter
 ```
@@ -49,7 +49,7 @@ overlap; each ripple owns its animation state and removes itself on completion.
 
 The browser host compiles the app to WebAssembly and mounts it on a canvas.
 [`WebExample/package.json`](WebExample/package.json) pins `@swifttui/web` and `@swifttui/build`
-from [the matching web revision](https://github.com/SwiftTUI/swift-tui-web/tree/b38b85bd9487b3def34d7990d17145a3218d7dc7/dev-packages).
+from [the matching web revision](https://github.com/SwiftTUI/swift-tui-web/tree/5499f676f47774607e2bca0a81478d208e984f46/dev-packages).
 Run `npm install` from the repository root so npm applies both overrides.
 With Bun, keep the checked-in `bun.lock` and run `bun install --frozen-lockfile`
 at the root. The build package requires the same runtime version as a peer.
