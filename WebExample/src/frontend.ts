@@ -5,18 +5,18 @@
 //
 // The load-bearing part is small: `createController` below wires
 // `createWebHostApp` (the mount) to `createWasmSceneRuntimeFactory` (the wasm
-// runtime). Everything else in this file draws page chrome, reports status,
-// and forwards a few keys. A minimal host needs only the mount element and
-// the `createController` call.
+// runtime). The host handles keyboard navigation. A minimal embedding needs
+// only the mount element and the `createController` call.
 
 import {
   createWebHostApp,
+  type HostWireFrameDiagnosticRecord,
   type WebHostAppController,
-  type WebHostSceneRuntimeOptions,
+  type WebHostSurfacePaintedEvent,
 } from "@swifttui/web";
 import {
   createWasmSceneRuntimeFactory,
-  type WasmSceneRuntimeHandle,
+  type WasmSceneInputWrittenEvent,
 } from "@swifttui/web/wasi";
 import {
   defaultStyle,
@@ -28,47 +28,11 @@ import "./index.css";
 
 const terminalAppManifestUrl = new URL(terminalAppManifestPath, import.meta.url);
 const terminalAppWasmUrl = new URL(terminalAppWasmPath, import.meta.url);
-const backtabSequence = new TextEncoder().encode("[Z");
 const isMarketingEmbed =
   new URLSearchParams(window.location.search).get("embed") === "marketing";
 const activeStyle = isMarketingEmbed ? marketingStyle : defaultStyle;
 
 document.documentElement.classList.toggle("is-marketing-embed", isMarketingEmbed);
-
-interface HostWireFrameDiagnosticRecord {
-  format: "swift-tui-frame-diagnostics-v1";
-  header: string[];
-  fields: string[];
-}
-
-// Diagnostic seams absent from packages older than 0.15.0: a completed
-// presenter paint (an observable presentation boundary, not a display
-// timestamp) and a settled main-thread input write. Declared locally so the
-// example keeps building against the released package; the runtime ignores
-// options it does not know.
-interface WebExampleSurfacePaintedEvent {
-  // `unknown` keeps this a supertype of the package's event whether or not the
-  // installed package declares the seam: the row only forwards the frame.
-  frame?: unknown;
-  paintedAt: number;
-  coalescedFrameCount: number;
-}
-
-interface WebExampleInputWrittenEvent {
-  bytes: number;
-  writtenAt: number;
-  status: "written" | "partial" | "closed";
-  bytesWritten: number;
-}
-
-// When the installed package declares `onSurfacePainted` itself (0.15.0 or
-// newer), defer to its declaration; otherwise add the seam locally so the
-// example still typechecks against the released package.
-type WebExampleSceneRuntimeOptions = WebHostSceneRuntimeOptions & {
-  onFrameDiagnostic?: (diagnostic: HostWireFrameDiagnosticRecord) => void;
-} & ("onSurfacePainted" extends keyof WebHostSceneRuntimeOptions
-  ? unknown
-  : { onSurfacePainted?: (event: WebExampleSurfacePaintedEvent) => void });
 
 try {
   await bootstrap();
@@ -142,7 +106,7 @@ function renderStartupError(error: unknown): void {
               text: "View source",
               attrs: {
                 href:
-                  "https://github.com/SwiftTUI/swift-tui-examples/tree/main/WebExample",
+                  "https://github.com/SwiftTUI/swift-tui-counter-demo/tree/main/WebExample",
                 target: "_blank",
                 rel: "noreferrer noopener",
               },
@@ -199,30 +163,12 @@ async function bootstrap(): Promise<void> {
   });
   root.append(shell);
 
-  const sceneRuntimes = new Map<string, WasmSceneRuntimeHandle>();
-  let controller: WebHostAppController | undefined;
-  const updateMetadata = () => {
-    if (!controller) return;
-    const activeScene = controller.scenes.find(
-      (scene) => scene.id === controller?.selectedSceneId,
-    );
-    terminalHost.dataset.sceneId = controller.selectedSceneId;
-    terminalHost.dataset.sceneTitle =
-      activeScene?.title ?? activeScene?.id ?? controller.selectedSceneId;
-  };
-
-  controller = await createController(
-    terminalHost,
-    (runtime) => sceneRuntimes.set(runtime.descriptor.id, runtime),
+  const controller = await createController(terminalHost);
+  const activeScene = controller.scenes.find(
+    (scene) => scene.id === controller.selectedSceneId,
   );
-  installShiftTabPassthrough(terminalHost, () => controller, sceneRuntimes);
-
-  const defaultScene =
-    controller.scenes.find((scene) => scene.isDefault)?.id ??
-    controller.scenes[0]?.id ??
-    "counter";
-  await controller.switchScene(defaultScene);
-  updateMetadata();
+  terminalHost.dataset.sceneId = controller.selectedSceneId;
+  terminalHost.dataset.sceneTitle = activeScene?.title ?? controller.selectedSceneId;
 
   await waitForCommittedFrame(terminalHost);
   shell.dataset.state = "ready";
@@ -236,35 +182,32 @@ async function bootstrap(): Promise<void> {
 // The integration point. The runtime factory loads `app.wasm` (in a worker
 // when the browser allows it); `createWebHostApp` reads the scene manifest,
 // mounts the canvas, and connects input and resize events.
-async function createController(
-  mount: HTMLElement,
-  onRuntimeCreated: (runtime: WasmSceneRuntimeHandle) => void,
-): Promise<WebHostAppController> {
-  // Built as a value first so the diagnostic seam (unknown to the released
-  // factory option type) rides along without an excess-property error.
-  const wasmFactoryOptions = {
-    onRuntimeCreated,
+function createController(mount: HTMLElement): Promise<WebHostAppController> {
+  const diagnostics = frameDiagnosticsEnabled();
+  const wasmRuntimeFactory = createWasmSceneRuntimeFactory(terminalAppWasmUrl, {
     workerModuleURL: new URL("./wasm-scene-worker.js", import.meta.url),
     executionMode: executionModeFromQuery(),
-    ...(frameDiagnosticsEnabled() ? { onInputWritten: collectInputWrite } : {}),
-  };
-  const wasmRuntimeFactory = createWasmSceneRuntimeFactory(
-    terminalAppWasmUrl,
-    wasmFactoryOptions,
-  );
+    onInputWritten: diagnostics ? collectInputWrite : undefined,
+  });
 
-  return await createWebHostApp({
+  return createWebHostApp({
     mount,
     manifestUrl: terminalAppManifestUrl,
     style: activeStyle,
     initialSceneId: "counter",
     environment: {
       SWIFTTUI_APP_NAME: "SwiftTUI Counter",
-      ...(frameDiagnosticsEnabled() ? { SWIFTTUI_TRACE: "frame-diagnostics" } : {}),
+      ...(diagnostics ? { SWIFTTUI_TRACE: "frame-diagnostics" } : {}),
       ...resolveProfileOverridesFromQuery(),
     },
     sceneRuntimeFactory: (options) =>
-      wasmRuntimeFactory(webExampleRuntimeOptions(options)),
+      wasmRuntimeFactory({
+        ...options,
+        synchronizeAccessibilityFocus: !isMarketingEmbed,
+        wheelMode: isMarketingEmbed ? "chain" : "capture",
+        onFrameDiagnostic: diagnostics ? collectFrameDiagnostic : undefined,
+        onSurfacePainted: diagnostics ? collectSurfacePaint : undefined,
+      }),
   });
 }
 
@@ -357,19 +300,6 @@ function resolveProfileOverridesFromQuery(): Record<string, string> {
   return overrides;
 }
 
-function webExampleRuntimeOptions(
-  options: WebHostSceneRuntimeOptions,
-): WebHostSceneRuntimeOptions {
-  const runtimeOptions: WebExampleSceneRuntimeOptions = {
-    ...options,
-    synchronizeAccessibilityFocus: !isMarketingEmbed,
-    wheelMode: isMarketingEmbed ? "chain" : "capture",
-    onFrameDiagnostic: collectFrameDiagnostic,
-    ...(frameDiagnosticsEnabled() ? { onSurfacePainted: collectSurfacePaint } : {}),
-  };
-  return runtimeOptions;
-}
-
 function collectFrameDiagnostic(diagnostic: HostWireFrameDiagnosticRecord): void {
   const row = Object.fromEntries(
     diagnostic.header.map((key, index) => [key, diagnostic.fields[index] ?? ""]),
@@ -382,43 +312,10 @@ function collectFrameDiagnostic(diagnostic: HostWireFrameDiagnosticRecord): void
 // paint ("SwiftTUI paint", with the applied frame for decoding), and the
 // host's settled input write ("SwiftTUI input"). The coordination root's
 // counter-burst harness joins them; nothing else reads them.
-function collectSurfacePaint(event: WebExampleSurfacePaintedEvent): void {
+function collectSurfacePaint(event: WebHostSurfacePaintedEvent): void {
   console.debug("SwiftTUI paint", event);
 }
 
-function collectInputWrite(event: WebExampleInputWrittenEvent): void {
+function collectInputWrite(event: WasmSceneInputWrittenEvent): void {
   console.debug("SwiftTUI input", event);
-}
-
-// Browsers reserve Shift+Tab for focus navigation, so the runtime never sees
-// it. Capture it while the terminal has focus and send the backtab escape
-// sequence to the scene instead.
-function installShiftTabPassthrough(
-  terminalHost: HTMLElement,
-  getController: () => WebHostAppController | undefined,
-  sceneRuntimes: ReadonlyMap<string, WasmSceneRuntimeHandle>,
-): void {
-  terminalHost.addEventListener(
-    "keydown",
-    (event) => {
-      if (
-        event.key !== "Tab" ||
-        !event.shiftKey ||
-        event.altKey ||
-        event.ctrlKey ||
-        event.metaKey ||
-        event.defaultPrevented
-      ) {
-        return;
-      }
-      const controller = getController();
-      if (!controller || !terminalHost.contains(event.target as Node)) return;
-      const runtime = sceneRuntimes.get(controller.selectedSceneId);
-      if (!runtime) return;
-      event.preventDefault();
-      event.stopPropagation();
-      runtime.sendInput(backtabSequence);
-    },
-    { capture: true },
-  );
 }

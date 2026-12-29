@@ -29,7 +29,15 @@ npm run dev
 
 Then open <http://localhost:3000>.
 
-Use the visible button for pointer interaction; keyboard activation also works.
+Click **Increment** or focus it and press Enter. The standalone page focuses
+the button at startup. The marketing embed leaves focus on the surrounding
+page. The web runtime handles Tab and Shift+Tab, including leaving the demo
+in either direction.
+
+To see frame, paint and input records in the browser's debug console, add
+`?frameDiagnostics=1` or `?diagnostics=1` to the URL. You can also set
+`localStorage.swiftTUIFrameDiagnostics = "1"` and reload. These records are
+off by default.
 
 `dev` builds the Swift WASI artifacts first: `TerminalApp/dist/scene-manifest.json`
 and `TerminalApp/dist/assets/app.wasm`. This step is slow on the first run;
