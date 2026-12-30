@@ -79,10 +79,10 @@ let package = Package(
   platforms: [.macOS(.v15)],
   products: products,
   dependencies: [
-    .package(url: "https://github.com/SwiftTUI/swift-tui.git", exact: "1.0.0-alpha.8"),
-    .package(url: "https://github.com/SwiftTUI/swift-tui-core.git", exact: "1.0.0-alpha.9"),
+    .package(url: "https://github.com/SwiftTUI/swift-tui.git", exact: "1.0.0-alpha.9"),
+    .package(url: "https://github.com/SwiftTUI/swift-tui-core.git", exact: "1.0.0-alpha.10"),
     .package(
-      url: "https://github.com/SwiftTUI/swift-tui-effects.git", exact: "1.0.0-alpha.8"),
+      url: "https://github.com/SwiftTUI/swift-tui-effects.git", exact: "1.0.0-alpha.9"),
   ],
   targets: targets,
   swiftLanguageModes: [.v6]
